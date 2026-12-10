@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Let’s Vacation</title>
+    <meta name="claude:search"
+        content="A trip-complete card for Let’s Vacation travel agency guests. A classic navy and gold prize wheel gives a 1 percent, 2 percent or good luck next time result, celebrates wins with confetti, then sends the guest to the Let’s Vacation Google review page. Looks like a vintage travel poster with a lucky spin wheel.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #12284c;
+            --card: #fffdf7;
+            --ink: #12284c;
+            --muted: #53627a;
+            --gold: #d4a537;
+            --wine: #8c1c2c;
+            --brand: #8c1c2c;
+            --btn: #8c1c2c;
+            --pointer: #8c1c2c;
+            --display: "Playfair Display", Georgia, "Times New Roman", serif;
+            --body: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0a1730;
+                --card: #0f2244;
+                --ink: #f6efdc;
+                --muted: #b4bfd3;
+                --brand: #e8c35f;
+                --btn: #a3243a;
+                --pointer: #c0394d
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0a1730;
+            --card: #0f2244;
+            --ink: #f6efdc;
+            --muted: #b4bfd3;
+            --brand: #e8c35f;
+            --btn: #a3243a;
+            --pointer: #c0394d
+        }
+
+        html {
+            height: 100%;
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        ,
+        ::before,
+        *::after {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100%;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            color: var(--ink);
+            font-family: var(--body);
+            font-size: 16px;
+            line-height: 1.5;
+            background-color: var(--bg);
+            background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none' stroke='%23d4a537' stroke-opacity='.24' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(36 42)'><circle r='18'/><ellipse rx='8' ry='18'/><path d='M-18 0H18M-15 -9H15M-15 9H15'/></g><g transform='translate(150 40) rotate(-18)'><path d='M0 0L44 -14L30 16L19 6L8 18L6 4Z'/></g><g transform='translate(190 150)'><circle r='17'/><path d='M0 -11L4 0L0 11L-4 0Z'/></g><g transform='translate(30 134)'><rect width='38' height='28' rx='4'/><path d='M12 0V-6H26V0M12 0V28M26 0V28'/></g><path d='M112 226Q116 200 120 174M120 174q-22 -4 -30 10M120 174q22 -4 30 10M120 174q-6 -20 -22 -22M120 174q6 -20 22 -22'/><path d='M14 100Q90 66 140 100T232 84' stroke-dasharray='2 8'/></svg>");
+            background-size: 240px 240px
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            background: var(--card);
+            border: 1px solid var(--gold);
+            border-radius: 16px;
+            padding: 30px 24px 26px;
+            text-align: center;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, .35)
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            pointer-events: none;
+            opacity: .7
+        }
+
+        .brand {
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--brand);
+            margin: 0;
+            letter-spacing: .01em
+        }
+
+        .rule {
+            width: 56px;
+            height: 2px;
+            background: var(--gold);
+            margin: 10px auto 18px;
+            border: 0
+        }
+
+        h1 {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 28px;
+            line-height: 1.15;
+            margin: 0 0 8px
+        }
+
+        .lead {
+            margin: 0 auto 24px;
+            color: var(--muted);
+            max-width: 32ch
+        }
+
+        .stage {
+            position: relative;
+            width: min(78vw, 300px);
+            aspect-ratio: 1;
+            margin: 0 auto 22px
+        }
+
+        #wheel {
+            width: 100%;
+            height: 100%;
+            display: block;
+            transform: rotate(0deg);
+            transition: transform 5.2s cubic-bezier(.12, .68, .08, 1)
+        }
+
+        .pointer {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            width: 0;
+            height: 0;
+            margin-left: -15px;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 30px solid var(--pointer);
+            filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4));
+            z-index: 2
+        }
+
+        .hub {
+            position: absolute;
+            inset: 50% auto auto 50%;
+            width: 50px;
+            height: 50px;
+            margin: -25px 0 0 -25px;
+            border-radius: 50%;
+            background: #fffdf7;
+            border: 6px solid var(--gold);
+            box-shadow: inset 0 0 0 4px #12284c;
+            z-index: 2
+        }
+
+        .btn {
+            font: 700 17px/1 var(--body);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 52px;
+            padding: 0 30px;
+            border-radius: 10px;
+            border: 2px solid var(--gold);
+            background: var(--btn);
+            color: #fff;
+            cursor: pointer;
+            text-decoration: none
+        }
+
+        .btn:hover {
+            filter: brightness(1.12)
+        }
+
+        .btn:disabled {
+            opacity: .6;
+            cursor: default
+        }
+
+        .btn:focus-visible,
+        .stay:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px
+        }
+
+        .result[hidden],
+        .spinzone[hidden] {
+            display: none
+        }
+
+        .won {
+            margin: 0;
+            color: var(--muted);
+            font-weight: 700
+        }
+
+        .num {
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: 80px;
+            line-height: 1;
+            margin: 2px 0 0;
+            color: var(--brand)
+        }
+
+        .num.small {
+            font-size: 36px;
+            line-height: 1.15;
+            margin: 6px 0 0;
+            color: var(--ink)
+        }
+
+        .num.pop {
+            animation: pop .7s cubic-bezier(.2, 1.4, .4, 1) both
+        }
+
+        .sub {
+            margin: 4px 0 14px;
+            font-size: 18px;
+            font-weight: 700
+        }
+
+        .note {
+            margin: 0 auto 18px;
+            color: var(--muted);
+            font-size: 14px;
+            max-width: 34ch
+        }
+
+        .count {
+            margin: 14px 0 4px;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .stay {
+            background: none;
+            border: 0;
+            padding: 6px;
+            font: 700 14px var(--body);
+            color: var(--ink);
+            text-decoration: underline;
+            cursor: pointer
+        }
+
+        .snd {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+            background: transparent;
+            color: var(--ink);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1
+        }
+
+        .snd:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 2px
+        }
+
+        .snd .off {
+            display: none
+        }
+
+        .snd[aria-pressed="false"] .on {
+            display: none
+        }
+
+        .snd[aria-pressed="false"] .off {
+            display: inline
+        }
+
+        #fx {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(.3);
+                opacity: 0
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #wheel {
+                transition-duration: .01s
+            }
+
+            .num.pop {
+                animation: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <main class="card">
+        <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sound" title="Sound on or off"><svg
+                width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5L6 9H3v6h3l5 4z" />
+                <g class="on">
+                    <path d="M15.5 8.5a5 5 0 010 7" />
+                    <path d="M18.5 5.5a9 9 0 010 13" />
+                </g>
+                <g class="off">
+                    <path d="M16 9l5 6M21 9l-5 6" />
+                </g>
+            </svg></button>
+        <p class="brand">Let’s Vacation</p>
+        <hr class="rule">
+        <h1>Your trip is complete</h1>
+        <p class="lead">Thanks for travelling with us. Spin the wheel for a discount on your next trip.</p>
+
+        <div class="stage">
+            <div class="pointer" aria-hidden="true"></div>
+            <svg id="wheel" viewBox="-160 -160 320 320" role="img"
+                aria-label="Prize wheel with a 2 percent discount, a 1 percent discount or good luck next time"></svg>
+            <div class="hub" aria-hidden="true"></div>
+        </div>
+
+        <div class="spinzone" id="spinzone">
+            <button class="btn" id="spin" type="button">Spin the wheel</button>
+        </div>
+
+        <div class="result" id="result" hidden aria-live="polite">
+            <p class="won" id="wonLabel">Congratulations! You won</p>
+            <p class="num" id="num">1%</p>
+            <p class="sub" id="sub">off your next trip</p>
+            <p class="note">Take a screenshot to save your result before the page changes.</p>
+            <a class="btn" id="review" href="https://g.page/r/CY1YH3nW2A6PEAI/review" target="_blank"
+                rel="noopener">Leave a Google review</a>
+            <p class="count" id="count"></p>
+            <button class="stay" id="stay" type="button">Stay on this page</button>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            var REVIEW_URL = "https://g.page/r/CY1YH3nW2A6PEAI/review";
+            var WAIT = 10;
+            var segs = [
+                {p: 0, bg: "#12284c", fg: "#f6efdc"},
+                {p: 1, bg: "#8c1c2c", fg: "#fff3cf"},
+                {p: 2, bg: "#d4a537", fg: "#12284c"},
+                {p: 0, bg: "#27508a", fg: "#ffffff"},
+                {p: 1, bg: "#b0303f", fg: "#fff3cf"},
+                {p: 2, bg: "#f3e7c6", fg: "#12284c"}
+            ];
+            var NS = "http://www.w3.org/2000/svg", R = 140, STEP = 360 / segs.length;
+            var wheel = document.getElementById("wheel");
+
+            function pt(a, r) {var t = a * Math.PI / 180; return [(r * Math.sin(t)).toFixed(2), (-r * Math.cos(t)).toFixed(2)];}
+            function el(n, attrs) {var e = document.createElementNS(NS, n); for (var k in attrs) e.setAttribute(k, attrs[k]); return e;}
+
+            segs.forEach(function (s, i) {
+                var a0 = i * STEP, a1 = a0 + STEP, p0 = pt(a0, R), p1 = pt(a1, R);
+                wheel.appendChild(el("path", {d: "M0 0 L" + p0[0] + " " + p0[1] + " A" + R + " " + R + " 0 0 1 " + p1[0] + " " + p1[1] + " Z", fill: s.bg, stroke: "#d4a537", "stroke-width": "1.5"}));
+                var t = el("text", {
+                    x: 0, y: -92, "text-anchor": "middle", "dominant-baseline": "middle", fill: s.fg,
+                    "font-family": "Playfair Display, Georgia, serif", "font-weight": "800", "font-size": (s.p === 0 ? "16" : "36"),
+                    transform: "rotate(" + (a0 + STEP / 2) + ")"
+                });
+                if (s.p === 0) {
+                    [["Good luck", -101], ["next time", -82]].forEach(function (l) {
+                        var ts = el("tspan", {x: 0, y: l[1]}); ts.textContent = l[0]; t.appendChild(ts);
+                    });
+                } else {t.textContent = s.p + "%";}
+                wheel.appendChild(t);
+            });
+            wheel.appendChild(el("circle", {r: 145, fill: "none", stroke: "#d4a537", "stroke-width": "11"}));
+            wheel.appendChild(el("circle", {r: 151, fill: "none", stroke: "#12284c", "stroke-width": "2"}));
+            for (var k = 0; k < 12; k++) {
+                var d = pt(k * 30, 145);
+                wheel.appendChild(el("circle", {cx: d[0], cy: d[1], r: 3.2, fill: "#fffdf7"}));
+            }
+
+            var spinBtn = document.getElementById("spin");
+            var spinzone = document.getElementById("spinzone");
+            var result = document.getElementById("result");
+            var count = document.getElementById("count");
+            var timer = null, spinning = false;
+            var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            var actx = null, soundOn = true;
+            var sndBtn = document.getElementById("snd");
+            function audio() {
+                if (!soundOn) return null;
+                try {
+                    if (!actx) {var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; actx = new AC();}
+                    if (actx.state === "suspended") actx.resume();
+                    return actx;
+                } catch (e) {return null;}
+            }
+            function tone(f, t0, dur, type, vol) {
+                var c = audio(); if (!c) return;
+                var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
+                o.type = type; o.frequency.setValueAtTime(f, t);
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+                o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+            }
+            function tick() {tone(1800, 0, 0.035, "triangle", 0.06);}
+            function fanfare() {
+                [[523.25, 0, 0.3], [659.25, 0.13, 0.3], [783.99, 0.26, 0.3], [1046.5, 0.39, 1.3]].forEach(function (n) {
+                    tone(n[0], n[1], n[2], "triangle", 0.14);
+                    tone(n[0] * 2, n[1], n[2], "sine", 0.045);
+                });
+                tone(659.25, 0.39, 1.3, "triangle", 0.09);
+                tone(783.99, 0.39, 1.3, "triangle", 0.09);
+                tone(2093, 0.39, 1.4, "sine", 0.03);
+            }
+            function luckTone() {tone(392, 0, 0.35, "sine", 0.12); tone(329.63, 0.28, 0.6, "sine", 0.12);}
+            function watchTicks() {
+                if (reduced) return;
+                var prev = null, acc = 0, last = 0;
+                (function loop() {
+                    var m = getComputedStyle(wheel).transform, v = m && m.match(/matrix\(([^)]+)\)/);
+                    if (v) {
+                        var q = v[1].split(","), ang = Math.atan2(parseFloat(q[1]), parseFloat(q[0])) * 180 / Math.PI;
+                        if (prev !== null) {
+                            var d = ang - prev; if (d < -180) d += 360; if (d > 180) d -= 360;
+                            acc += d;
+                            var n = Math.floor(acc / 30);
+                            if (n > last) {tick(); last = n;}
+                        }
+                        prev = ang;
+                    }
+                    if (spinning) requestAnimationFrame(loop);
+                })();
+            }
+            sndBtn.addEventListener("click", function () {
+                soundOn = !soundOn;
+                sndBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+                if (soundOn) {audio(); tick();}
+            });
+
+            function pick() {
+                try {var b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % segs.length;}
+                catch (e) {return Math.floor(Math.random() * segs.length);}
+            }
+
+            function confetti() {
+                if (reduced) return;
+                var cv = document.getElementById("fx"), ctx = cv.getContext("2d");
+                var W = cv.width = innerWidth, H = cv.height = innerHeight;
+                var r = wheel.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+                var cols = ["#d4a537", "#8c1c2c", "#fffdf7", "#27508a", "#f3e7c6", "#ffd166"];
+                var ps = [], i;
+                for (i = 0; i < 240; i++) {
+                    var a = -Math.PI * (0.1 + Math.random() * 0.8), sp = 6 + Math.random() * 10;
+                    ps.push({
+                        x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, w: 6 + Math.random() * 6, h: 3 + Math.random() * 4,
+                        rot: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[i % cols.length], life: 0, max: 170 + Math.random() * 70, delay: Math.floor(Math.random() * 30)
+                    });
+                }
+                (function frame() {
+                    ctx.clearRect(0, 0, W, H);
+                    var alive = 0;
+                    ps.forEach(function (p) {
+                        if (p.delay > 0) {p.delay--; alive++; return;}
+                        p.life++; if (p.life > p.max) return;
+                        alive++;
+                        p.vy += .2; p.vx *= .99; p.vy *= .99; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+                        ctx.save(); ctx.globalAlpha = Math.min(1, (p.max - p.life) / 40);
+                        ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+                    });
+                    if (alive) requestAnimationFrame(frame); else ctx.clearRect(0, 0, W, H);
+                })();
+            }
+
+            function goReview() {
+                clearInterval(timer);
+                count.textContent = "If the review page didn’t open, tap the button above.";
+                try {window.top.location.href = REVIEW_URL;}
+                catch (e) {try {window.open(REVIEW_URL, "_blank", "noopener");} catch (e2) { } }
+            }
+
+            function startCountdown() {
+                var left = WAIT;
+                count.textContent = "Opening our Google review page in " + left + " s";
+                timer = setInterval(function () {
+                    left--;
+                    if (left <= 0) {goReview(); return;}
+                    count.textContent = "Opening our Google review page in " + left + " s";
+                }, 1000);
+            }
+
+            function reveal(i) {
+                var p = segs[i].p, num = document.getElementById("num");
+                if (p === 0) {
+                    num.className = "num small";
+                    num.textContent = "Good luck next time";
+                    document.getElementById("wonLabel").textContent = "No discount this time";
+                    document.getElementById("sub").textContent = "We’d love to see you on another trip soon.";
+                    luckTone();
+                } else {
+                    num.className = "num pop";
+                    num.textContent = p + "%";
+                    document.getElementById("wonLabel").textContent = "Congratulations! You won";
+                    document.getElementById("sub").textContent = "off your next trip";
+                    confetti();
+                    fanfare();
+                }
+                spinzone.hidden = true;
+                result.hidden = false;
+                spinning = false;
+                startCountdown();
+            }
+
+            spinBtn.addEventListener("click", function () {
+                if (spinning) return;
+                spinning = true; spinBtn.disabled = true;
+                var i = pick();
+                var centre = i * STEP + STEP / 2 + (Math.random() - .5) * (STEP * .6);
+                var target = 360 * 6 + ((360 - centre) % 360);
+                audio();
+                wheel.style.transform = "rotate(" + target + "deg)";
+                watchTicks();
+                setTimeout(function () {reveal(i);}, reduced ? 400 : 5500);
+            });
+
+            document.getElementById("stay").addEventListener("click", function () {
+                clearInterval(timer);
+                count.textContent = "";
+                this.hidden = true;
+            });
+        })();
+    </script>
+</body>
+
+</html>
